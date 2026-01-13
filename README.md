@@ -1,4 +1,4 @@
-# 🤍 AI Counselor - Mental Health Support AI
+# AI Counselor - Mental Health Support AI
 
 A compassionate, calming AI counselor that provides empathetic support and meaningful conversations for mental health and emotional well-being.
 
