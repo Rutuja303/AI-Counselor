@@ -156,7 +156,7 @@ async def api_me(request: Request):
 
 
 @app.post("/api/chat")
-async def chat(request: ChatRequest):
+async def chat(request: Request, body: ChatRequest):
     """Handle chat messages"""
     try:
         # Get user from session
@@ -167,11 +167,11 @@ async def chat(request: ChatRequest):
         counselor_instance = get_counselor(user_id)
 
         # Change mode if specified
-        if request.mode and request.mode in CONVERSATION_MODES:
-            counselor_instance.change_mode(request.mode)
+        if body.mode and body.mode in CONVERSATION_MODES:
+            counselor_instance.change_mode(body.mode)
 
         # Get response
-        response = counselor_instance.chat(request.message)
+        response = counselor_instance.chat(body.message)
 
         # Save conversation
         counselor_instance.conversation.save_conversation()
@@ -187,23 +187,23 @@ async def chat(request: ChatRequest):
 
 
 @app.post("/api/mode")
-async def change_mode(request: ModeRequest):
+async def change_mode(request: Request, body: ModeRequest):
     """Change conversation mode"""
     try:
         user_id = request.session.get("user_id")
         if not user_id:
             raise HTTPException(status_code=401, detail="Not authenticated")
 
-        if request.mode not in CONVERSATION_MODES:
-            raise HTTPException(status_code=400, detail=f"Invalid mode: {request.mode}")
+        if body.mode not in CONVERSATION_MODES:
+            raise HTTPException(status_code=400, detail=f"Invalid mode: {body.mode}")
 
         counselor_instance = get_counselor(user_id)
-        counselor_instance.change_mode(request.mode)
+        counselor_instance.change_mode(body.mode)
 
         return JSONResponse({
             "success": True,
-            "mode": request.mode,
-            "mode_name": CONVERSATION_MODES[request.mode]["name"]
+            "mode": body.mode,
+            "mode_name": CONVERSATION_MODES[body.mode]["name"]
         })
 
     except Exception as e:
