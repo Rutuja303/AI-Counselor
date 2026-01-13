@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Counselor - Mental Health Support</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+
+                <h1>AI Counselor</h1>
+            </div>
+            <p class="tagline">A safe space to talk, heal, and find peace</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="mode-selector">
+                    <h3>💚 Conversation Mode</h3>
+                    <select id="modeSelect">
+                        {% for mode_id, mode_info in modes.items() %}
+                        <option value="{{ mode_id }}" {% if mode_id == default_mode %}selected{% endif %}>
+                            {{ mode_info.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                    <p id="modeDescription" class="mode-description">{{ modes[default_mode].description }}</p>
+                </div>
+
+                <div class="sidebar-actions">
+                    <button id="clearBtn" class="btn btn-secondary">🔄 New Conversation</button>
+                    <button id="crisisBtn" class="btn btn-warning">⚠️ Crisis Resources</button>
+                    <button id="logoutBtn" class="btn btn-secondary">🚪 Logout</button>
+                </div>
+
+                <div class="info-box">
+                    <h4>🛡️ Privacy Note</h4>
+                    <p>Your conversations are private and processed locally. This is a supportive tool, not a replacement for professional help.</p>
+                </div>
+            </aside>
+
+            <!-- Chat Area -->
+            <section class="chat-container">
+                <!-- Messages -->
+                <div id="messagesContainer" class="messages-container">
+                    <!-- Messages will be loaded from the server -->
+                </div>
+
+                <!-- Input Area -->
+                <div class="input-area">
+                    <textarea id="messageInput" placeholder="Type your message here... (Press Enter to send, Shift+Enter for new line)" rows="3"></textarea>
+                    <div class="input-actions">
+                        <span class="typing-indicator" id="typingIndicator">💭 Thinking...</span>
+                        <button id="sendBtn" class="btn btn-primary">Send Message</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Crisis Modal -->
+        <div id="crisisModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h2>⚠️ Crisis Resources</h2>
+                <p>If you're in crisis, please reach out for immediate help:</p>
+                <div class="crisis-resources" id="crisisResources">
+                    <!-- Populated by JavaScript -->
+                </div>
+                <p class="crisis-note">You don't have to face this alone. Help is available 24/7.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
+
