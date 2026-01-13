@@ -1,5 +1,4 @@
 # TODO: Add User Authentication and Per-User Chat Storage
-
 ## Tasks
 - [x] Remove white heart from frontend header in index.html
 - [x] Create login.html template
